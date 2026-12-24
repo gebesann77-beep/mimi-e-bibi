@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Toca no coração</title><meta name="robots" content="noindex,nofollow,noimageindex"><meta name="theme-color" content="#14030b">
+<meta property="og:title" content="Toca no coração"><meta property="og:description" content="Fiz uma coisa pra você.">
+<style>body{margin:0;height:100vh;display:grid;place-content:center;text-align:center;padding:20px;background:#14030b;color:#ffeef0;font:20px/1.5 system-ui,sans-serif}</style></head>
+<body><p id="m">Acendendo as luzes...</p><script>
+(async()=>{const m=document.getElementById('m'),h=location.hash.slice(1);
+if(!h){m.textContent='Esse link veio pela metade. Abre o link inteiro que eu te mandei.';return}
+try{const r=await fetch('c.bin');if(!r.ok)throw 0;const b=await r.arrayBuffer(),
+k=await crypto.subtle.importKey('raw',Uint8Array.from(atob(h.replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt(0)),'AES-GCM',false,['decrypt']),
+t=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12)));
+document.open();document.write(t);document.close()}
+catch{m.textContent='Não consegui abrir. Confere a internet e abre o link inteiro de novo.'}})();
+addEventListener('hashchange',()=>location.reload());
+</script></body></html>
