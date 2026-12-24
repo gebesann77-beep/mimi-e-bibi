@@ -6,7 +6,7 @@
 <body><p id="m">Acendendo as luzes...</p><script>
 (async()=>{const m=document.getElementById('m'),h=location.hash.slice(1);
 if(!h){m.textContent='Esse link veio pela metade. Abre o link inteiro que eu te mandei.';return}
-try{const r=await fetch('c.bin');if(!r.ok)throw 0;const b=await r.arrayBuffer(),
+try{const r=await fetch('c.bin');if(!r.ok)throw 0;const total=+r.headers.get('content-length'),l=r.body.getReader(),ps=[];let n=0;for(;;){const{done,value}=await l.read();if(done)break;ps.push(value);n+=value.length;if(total)m.textContent='Acendendo as luzes... '+Math.min(100,Math.round(n/total*100))+'%'}const b=await new Blob(ps).arrayBuffer(),
 k=await crypto.subtle.importKey('raw',Uint8Array.from(atob(h.replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt(0)),'AES-GCM',false,['decrypt']),
 t=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12)));
 document.open();document.write(t);document.close()}
